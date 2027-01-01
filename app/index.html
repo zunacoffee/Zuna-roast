@@ -440,9 +440,9 @@ tr.grp td{background:var(--soft)!important;cursor:default;font-size:var(--fs-cap
 .rcrow input{padding:5px 8px;text-align:right;min-width:0}.rcrow .rcpct{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}.rcrow select{padding:5px 8px}.rcrow .n{text-align:right}
 .rcsum{display:flex;gap:var(--sp-2);align-items:center;font-size:var(--fs-sm);border-top:1px solid var(--line2);padding-top:var(--sp-2)}
 .prlegend{display:flex;gap:16px;align-items:center;padding:10px 14px;font-size:var(--fs-sm);color:var(--text2)}
-.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--border);font-size:11px;font-weight:600;color:var(--text2);cursor:help;font-style:normal}
-.info .tip{display:none;position:absolute;bottom:calc(100% + 8px);right:-10px;width:320px;background:var(--text);color:var(--panel);font-weight:400;font-size:var(--fs-sm);line-height:1.5;padding:10px 12px;border-radius:8px;z-index:20;text-align:left;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.info:hover .tip{display:block}
+.info:not(.banner){position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--border);font-size:11px;font-weight:600;color:var(--text2);cursor:help;font-style:normal}
+.info:not(.banner) .tip{display:none;position:absolute;bottom:calc(100% + 8px);right:-10px;width:320px;background:var(--text);color:var(--panel);font-weight:400;font-size:var(--fs-sm);line-height:1.5;padding:10px 12px;border-radius:8px;z-index:20;text-align:left;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.info:not(.banner):hover .tip{display:block}
 .costhead{display:flex;align-items:center;gap:10px;cursor:pointer;border:0;background:none;padding:0;width:100%;text-align:left;font-weight:400}
 .costhead .chev{color:var(--text2);transition:transform .15s}.costhead.open .chev{transform:rotate(90deg)}
 .fold{border:0;background:none;padding:0;font-weight:600;color:var(--text2);font-size:var(--fs-cap);text-transform:uppercase;letter-spacing:.08em}
