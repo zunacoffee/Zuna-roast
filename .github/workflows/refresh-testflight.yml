@@ -1,16 +1,15 @@
-# Keeps the iPad and iPhone app from reaching TestFlight's 90-day limit.
+# Keeps the iPad/iPhone app from reaching TestFlight's 90-day limit.
+# GitHub only runs schedules from `main`, so this small file lives here and starts
+# "Release iPad app" on the `ipad` branch. No iPad code is on `main`.
 #
-# GitHub only runs schedules from files on `main`, so this small file lives here and starts
-# "Release iPad app" on the `ipad` branch. It builds nothing itself, and the Mac app is not touched.
-# • 1st of Jan, Mar, May, Jul, Sep, Nov: sends the current `ipad` version to TestFlight again.
-# • 1st and 15th of every month: keeps this schedule switched on (GitHub pauses schedules
-#   in repos with no activity for 60 days).
-# • Run by hand: sends a fresh build right away.
+# • Runs on the 1st of every month. Uploads in Jan, Mar, May, Jul, Sep and Nov.
+# • The months between only keep the schedule on (GitHub pauses it after 60 quiet days).
+# • Run by hand: always uploads.
 name: Refresh TestFlight
 
 on:
   schedule:
-    - cron: '17 9 1,15 * *'
+    - cron: '17 9 1 * *'
   workflow_dispatch:
 
 permissions:
@@ -21,16 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      REPO: ${{ github.repository }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Keep this schedule switched on
-        run: gh api -X PUT "repos/$REPO/actions/workflows/refresh-testflight.yml/enable"
-
-      - name: Send the iPad and iPhone app to TestFlight
+        run: gh workflow enable refresh-testflight.yml || true
+      - name: Start the iPad/iPhone upload
         run: |
-          DAY=$(date -u +%-d); MONTH=$(date -u +%-m)
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$DAY" -ge 15 ] || [ $((MONTH % 2)) -eq 0 ]; }; then
-            echo "No upload due today."; exit 0
+          month=$(date -u +%-m)
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ $((month % 2)) -eq 0 ]; then
+            echo "No upload this month."; exit 0
           fi
-          gh api -X POST "repos/$REPO/actions/workflows/release-ios.yml/dispatches" -f ref=ipad -f 'inputs[upload]=true'
-          echo "Started Release iPad app on the ipad branch." >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run release-ios.yml --ref ipad -f upload=true
