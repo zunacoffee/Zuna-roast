@@ -1,0 +1,10 @@
+<script>/* preview test only: steps through screens for simulator screenshots */
+setTimeout(async()=>{try{
+  const wait=s=>new Promise(r=>setTimeout(r,s*1000));
+  const tag=t=>{let d=document.getElementById('tourTag');if(!d){d=document.createElement('div');d.id='tourTag';d.style.cssText='position:fixed;right:4px;bottom:2px;z-index:99999;font:10px monospace;color:#c0c;pointer-events:none';document.body.appendChild(d)}d.textContent=t};
+  const phone=document.documentElement.classList.contains('iphone');
+  tag('start '+innerWidth+'x'+innerHeight);await wait(12);
+  const L=phone?['hist','green','gAdd','price','rprod','cups','more']:['roast','today','profiles','roasts','green','pricing','cupping','analyze','reports','settings'];
+  if(!phone){try{link.connect(true);await wait(3);await startRoast(false);markEvent('CHARGE')}catch(e){tag('sim '+e)}}
+  for(const n of L){try{phone?phGo({v:n}):showScreen(n);tag(n)}catch(e){tag(n+' ERR '+e)}await wait(12)}
+  tag('done')}catch(e){document.title='tour '+e}},5000)</script>

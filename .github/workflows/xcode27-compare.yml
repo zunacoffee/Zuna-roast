@@ -22,6 +22,9 @@ jobs:
         with: { targets: 'aarch64-apple-ios,aarch64-apple-ios-sim' }
       - run: xcodebuild -version && xcrun --sdk iphonesimulator --show-sdk-version
       - run: npm ci && npm run check
+      - name: Add the screen tour (this test build only)
+        run: |
+          python3 -c "p='app/index.html';t=open(p).read();i=t.rindex('</body>');open(p,'w').write(t[:i]+open('.github/preview/tour.html').read()+t[i:])"
       - name: Set up the Xcode project
         run: |
           brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
@@ -43,11 +46,20 @@ jobs:
             xcrun simctl bootstatus "$ID" -b
             xcrun simctl install "$ID" "$APP"
             xcrun simctl launch "$ID" com.zunacoffee.roast
-            sleep 40
-            xcrun simctl io "$ID" screenshot "shots/$N.png"
+            for i in $(seq -w 1 26); do
+              xcrun simctl io "$ID" screenshot "shots/$N-$i.png" >/dev/null 2>&1
+              sleep 6
+            done
             xcrun simctl spawn "$ID" launchctl list | grep -i zunacoffee && echo "$N: still running" || echo "$N: NOT RUNNING"
             xcrun simctl shutdown "$ID"
           done
+      - name: Small copies in the log
+        run: |
+          cd shots
+          for f in *.png; do
+            sips -Z 1000 -s format jpeg -s formatOptions 45 "$f" --out s.jpg >/dev/null
+            echo "@@IMG ${f%.png} $(base64 -i s.jpg | tr -d '\n')"
+          done; rm -f s.jpg
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shots-${{ matrix.os }}', path: shots, retention-days: 14 }
