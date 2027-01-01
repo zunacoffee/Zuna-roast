@@ -2,8 +2,7 @@
 # and takes simulator screenshots to compare. Uploads nothing to TestFlight.
 name: Xcode 27 compare
 on:
-  push:
-    branches: [preview/xcode-27]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

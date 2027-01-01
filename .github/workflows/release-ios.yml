@@ -55,10 +55,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios, aarch64-apple-ios-sim
+          components: llvm-tools   # Xcode 27 release builds: swift-rs needs llvm-objcopy to keep the iPad plugin's symbols
       - uses: swatinem/rust-cache@v2
         with:
           workspaces: './src-tauri -> target'
-          key: ios
+          key: ios-xcode27
       - run: npm ci
       - run: npm run check
 
