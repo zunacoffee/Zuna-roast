@@ -2,6 +2,10 @@
 
 Newest first. One section per release (Mac version number) or iPad/iPhone-only TestFlight build. Technical notes are for whoever works on the code next; open questions and untested items live in the claude.ai project doc `claude/OPEN-ITEMS.md`.
 
+## TestFlight refresh (Jan 1, 2027; iPad and iPhone, no app changes)
+- Same version (1.0.45) sent to TestFlight again, because builds stop opening 90 days after upload.
+- New `refresh-testflight.yml` on `main` starts **Release iPad app** on `ipad` on the 1st of every odd month. The schedule inside `release-ios.yml` never ran: that file is only on `ipad`, and GitHub only runs schedules from `main`.
+
 ## 1.0.45 — Zuna logo on printed cupping cards (Nov 6, 2026; Mac)
 - Printed cupping cards (the Preview PDF) carry the Zuna logo, 36 pt, top-right of the header, in brand colors #002836 / #0C8493 (two greys on a black-and-white printer). The logo is drawn as vector paths from `assets/zuna-icon-reverse.svg` (`ZUNA_LOGO_PDF`, `pdfLogo`).
 - Cupper moved from the first header row to the bottom row, across from Spread, to free the corner.

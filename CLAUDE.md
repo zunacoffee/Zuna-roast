@@ -29,6 +29,8 @@ Release history with technical notes: `CHANGELOG.md`. Open questions and unteste
 5. Merge `main` into `ipad` (keep both sides where `ipad` added phone/iPad hooks, e.g. `onPush` → `phPush`, `ipCard` in renderRoasts/renderGreen), compare screenshots, push, run **Release iPad app**.
 6. Add the release to `CHANGELOG.md`, update the "Latest release" line in the project doc `claude/CURRENT-VERSION.md`, and update `claude/OPEN-ITEMS.md`.
 
+TestFlight builds expire after 90 days. `refresh-testflight.yml` (on `main`, because GitHub only runs schedules from there) re-sends the `ipad` branch on the 1st of every odd month; run **Refresh TestFlight** by hand for an extra one.
+
 ## Screenshots for review
 Headless Chrome (Playwright) on `app/index.html` at iMac 2240×1260, MacBook 1728×1050 (16" Pro, maximized window; since 1.0.37 the MacBook is Ty's roasting Mac — no iMac for now), 13" iPad 1366×1024 (`?ipad=1`), iPhone 393×852 (`?iphone=1`). Load demo data through History › Import (a full backup JSON) and run the built-in simulator at 10× for a live-roast shot. Compare before and after for every device the shared file affects. Don't check the 10.5"/11" compact iPad (`ipc`) — Ty stopped using it.
 
