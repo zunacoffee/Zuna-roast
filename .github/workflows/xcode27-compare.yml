@@ -1,0 +1,53 @@
+# Temporary (preview branch only): builds the iPad/iPhone app unsigned with the old and new Xcode
+# and takes simulator screenshots to compare. Uploads nothing to TestFlight.
+name: Xcode 27 compare
+on:
+  push:
+    branches: [preview/xcode-27]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: 'aarch64-apple-ios,aarch64-apple-ios-sim' }
+      - run: xcodebuild -version && xcrun --sdk iphonesimulator --show-sdk-version
+      - run: npm ci && npm run check
+      - name: Set up the Xcode project
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          npx tauri ios init --ci
+          npx tauri icon src-tauri/icons/ios-1024.png --ios-color '#114F68'
+      - name: Build for the simulator
+        run: npx tauri ios build --target aarch64-sim --debug --ci
+      - name: Screenshots
+        run: |
+          mkdir -p shots
+          APP=$(find src-tauri/gen/apple/build ~/Library/Developer/Xcode/DerivedData -name '*.app' -path '*sim*' -maxdepth 9 2>/dev/null | head -1)
+          echo "APP=$APP"; [ -n "$APP" ]
+          xcrun simctl list devices available
+          for kind in "iPad (Air|Pro) 13" "iPhone [0-9]+ Pro \("; do
+            LINE=$(xcrun simctl list devices available | grep -E "$kind" | tail -1)
+            ID=$(echo "$LINE" | grep -oE '[0-9A-F-]{36}'); [ -n "$ID" ] || { echo "no device for $kind"; continue; }
+            N=$(echo "$kind" | grep -oE '^iP(ad|hone)')
+            echo "$N: $LINE"
+            xcrun simctl bootstatus "$ID" -b
+            xcrun simctl install "$ID" "$APP"
+            xcrun simctl launch "$ID" com.zunacoffee.roast
+            sleep 40
+            xcrun simctl io "$ID" screenshot "shots/$N.png"
+            xcrun simctl spawn "$ID" launchctl list | grep -i zunacoffee && echo "$N: still running" || echo "$N: NOT RUNNING"
+            xcrun simctl shutdown "$ID"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'shots-${{ matrix.os }}', path: shots, retention-days: 14 }
