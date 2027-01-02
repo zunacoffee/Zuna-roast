@@ -2,6 +2,11 @@
 
 Newest first. One section per release (Mac version number) or iPad/iPhone-only TestFlight build. Technical notes are for whoever works on the code next; open questions and untested items live in the claude.ai project doc `claude/OPEN-ITEMS.md`.
 
+## iPad Roast screen: separate cards (Jan 1, 2027; TestFlight only, still 1.0.46)
+- 13" iPad, from Ty's sketch: Roast time | Bean temp, Vacuum | Rate of rise, Burner, Air and Today are each their own card. The chart keeps its size (right column still 364 px); card numbers are 52 px (Bean temp was 74), burner/air 42 px.
+- Vacuum is a new tile (`#roVac`, iPad 13" only); the Air chip left the chart header. Follow background moved to the chart header. The "Background at … +24.9" line under Bean temp is hidden. Five presets stay on one row. `fitIpToday` now measures against the Today card, which fills the space left.
+- CSS is scoped to `.ipad:not(.ipc)`; Mac, iMac, iPhone and compact iPad are pixel-identical.
+
 ## 1.0.46 — Messages readable again (Jan 1, 2027; Mac, iPad)
 - "Roast # was still recording… Recover it / Discard", "Control moved to…" and "Your roasts folder needs permission" were squeezed into a 17 px circle at the bottom and pushed the layout up. The `.info` tip style from the Oct 20 Pricing work also matched `.banner.info`; it is now `.info:not(.banner)`.
 - Checked with a recover message on screen: iPad 1366×1024, MacBook 1728×1050, iMac 2240×1260. Without a message the screens are unchanged. The iPhone hides these messages.
