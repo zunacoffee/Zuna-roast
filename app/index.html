@@ -243,7 +243,7 @@ canvas{display:block;width:100%;height:100%}
 @keyframes btAlarm{from{background:color-mix(in srgb,var(--danger) 6%,var(--panel))}to{background:color-mix(in srgb,var(--danger) 30%,var(--panel))}}
 @media (prefers-reduced-motion:reduce){#roBT.alarm{animation:none;background:color-mix(in srgb,var(--danger) 22%,var(--panel))}}
 .big3 .ro:last-child{border-bottom:0}
-#vTime{color:var(--t-time)}#vBT{color:var(--t-bt)}#vRoR{color:var(--t-ror)}.spx[data-k=burner] .v{color:var(--t-spb)}.spx[data-k=fan] .v{color:var(--t-spa)}.spx[data-k=drum] .v{color:var(--t-spd)}.sps .spx .v.pend{color:var(--accent)}
+#vTime{color:var(--t-time)}#vBT{color:var(--t-bt)}#vRoR{color:var(--t-ror)}#vVac{color:var(--t-vac,var(--t-bt))}.spx[data-k=burner] .v{color:var(--t-spb)}.spx[data-k=fan] .v{color:var(--t-spa)}.spx[data-k=drum] .v{color:var(--t-spd)}.sps .spx .v.pend{color:var(--accent)}
 /* setpoints */
 .sps{padding:2px 16px 8px;display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto}
 .spx{padding:8px 0;border-bottom:1px solid var(--line2)}
@@ -878,13 +878,14 @@ html.ipDet-roasts #rDetail>:last-child,html.ipDet-profiles #pDetail[data-kind=p]
 .ipad:not(.ipc) .big3 .ro,.ipad:not(.ipc) #sps .spx,.ipad:not(.ipc) #ipToday:not(:empty){background:var(--panel);border:1px solid var(--border)!important;border-radius:var(--r-lg)}
 .ipad:not(.ipc) .big3 .ro{grid-column:auto;padding:8px 12px 7px}
 .ipad:not(.ipc) .big3 #roBT{order:0;grid-column:auto}.ipad:not(.ipc) .big3 .ro:first-child{order:-1}.ipad:not(.ipc) #roVac{order:1}.ipad:not(.ipc) #roRor{order:2}
-.ipad:not(.ipc) #rightCol .big3 .ro#roBT .v,.ipad:not(.ipc) #rightCol .big3 .ro:not(#roBT) .v{font-size:calc(52px*var(--bs,1));white-space:nowrap}
-.ipad:not(.ipc) #rightCol .big3 .ro#roRor .v.long{font-size:calc(42px*var(--bs,1));line-height:1.3}  /* −277.4 right after Charge */
+.ipad:not(.ipc) #rightCol .big3 .ro#roBT .v,.ipad:not(.ipc) #rightCol .big3 .ro:not(#roBT) .v{font-size:min(calc(52px*var(--bs,1)),54px);white-space:nowrap}  /* 54 px: the widest that fits 402.6 */
+.ipad:not(.ipc) #rightCol .big3 .ro#roVac .v{font-size:min(calc(52px*var(--vs,1)),68px)}
+.ipad:not(.ipc) #rightCol .big3 .ro#roRor .v.long{font-size:min(calc(42px*var(--bs,1)),44px);line-height:1.3}  /* −277.4 right after Charge */
 .ipad:not(.ipc) .big3 .ro#roBT .d{display:none}
 .ipad:not(.ipc) #rightCol .ctloff{margin:0}
 .ipad:not(.ipc) #sps{padding:0;gap:var(--sp-3);flex:none;overflow:visible}
 .ipad:not(.ipc) #sps .spx{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;padding:8px 12px}
-.ipad:not(.ipc) #sps .spx .v{font-size:calc(42px*var(--bs,1))}
+.ipad:not(.ipc) #sps .spx .v{font-size:min(calc(42px*var(--sps,1)),50px)}
 /* − and + are wide buttons either side of the number; "Background next" sits beside the name */
 .ipad:not(.ipc) #sps .spx .rowv{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:112px minmax(0,1fr) 112px;gap:8px;align-items:center;margin-top:6px}
 .ipad:not(.ipc) #sps .spx .ab{width:100%;height:60px;border-radius:var(--r-lg);font-size:calc(34px*var(--ts,1));background:color-mix(in srgb,var(--text) 6%,var(--panel))}
@@ -896,6 +897,7 @@ html.ipDet-roasts #rDetail>:last-child,html.ipDet-profiles #pDetail[data-kind=p]
 .ipad:not(.ipc) #sps .pre:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))!important}  /* five presets stay on one row */
 .ipad:not(.ipc) #sps .spx .pre{grid-column:1/-1}
 .ipad:not(.ipc) #sps .spx .d{grid-column:2;grid-row:1;padding:0;margin:0;text-align:right;white-space:nowrap}
+.ipad:not(.ipc) .fk{min-height:60px;padding:6px 8px}
 .ipad:not(.ipc) #ipToday{margin:0;flex:1;min-height:0;overflow:hidden}
 .ipad:not(.ipc) #ipToday .ipTd{margin:0;border:0;border-radius:0}
 .ipad:not(.ipc) #ipToday .ipTdH{text-align:left}
@@ -1532,7 +1534,7 @@ function askText(title,label,val=''){return new Promise(res=>{
 const WHITE={bg:'#F4F5F7',panel:'#FFFFFF',text:'#15181B',text2:'#8A929B',border:'#E3E6EA',accent:'#1463FF',chartBg:'#FFFFFF',grid:'#F0F2F4',axis:'#9AA1A9',bt:'#15181B',ror:'#1463FF',exhaust:'#C3C9CF',bkg:'#B9C0C7',burner:'#E5484D',air:'#4C8DF6',drum:'#1FA463',pressure:'#8E6CEF',phase:'#15181B',tTime:'#15181B',tBT:'#15181B',tRoR:'#1463FF',tSpB:'#15181B',tSpA:'#15181B',tSpD:'#15181B',ctlOn:'#1463FF',gUsed:'#1FA463',gRoast:'#15181B',gOrigin:'#1FA463',gStock:'#15181B',gLow:'#E5484D',gAdd:'#1FA463',pWhole:'#1463FF',pRetail:'#1FA463',pLow:'#E5484D',pCoffee:'#15181B',pOver:'#1463FF',pLabor:'#E59A00',pBag:'#8A929B',good:'#1FA463',warn:'#E59A00',danger:'#E5484D',rorLine:'#D97706',rorZone:'#F59E0B',rorLine2:'#0E9F9A',rorZone2:'#14B8A6',phDry:'#9CC57E',phMai:'#E7C25F',phDev:'#C08A5B'};
 const DARK ={bg:'#141618',panel:'#1C1F22',text:'#F1F3F4',text2:'#8B939A',border:'#2E3338',accent:'#2F9BFF',chartBg:'#101214',grid:'#1F2327',axis:'#7A8188',bt:'#FFFFFF',ror:'#22D3EE',exhaust:'#4A5157',bkg:'#5E666D',burner:'#FF6B5E',air:'#5AA9FF',drum:'#4BE08A',pressure:'#B39BFF',phase:'#FFFFFF',tTime:'#F1F3F4',tBT:'#F1F3F4',tRoR:'#22D3EE',tSpB:'#F1F3F4',tSpA:'#F1F3F4',tSpD:'#F1F3F4',ctlOn:'#2F9BFF',gUsed:'#4BE08A',gRoast:'#FFFFFF',gOrigin:'#4BE08A',gStock:'#F1F3F4',gLow:'#FF6B5E',gAdd:'#4BE08A',pWhole:'#2F9BFF',pRetail:'#4BE08A',pLow:'#FF6B5E',pCoffee:'#F1F3F4',pOver:'#2F9BFF',pLabor:'#F5B841',pBag:'#8B939A',good:'#1FA463',warn:'#E59A00',danger:'#E5484D',rorLine:'#F5A524',rorZone:'#F5A524',rorLine2:'#2DD4BF',rorZone2:'#2DD4BF',phDry:'#6FA35A',phMai:'#C9A445',phDev:'#A8774E'};
 const COLOR_ROWS={screen:[['bg','Background'],['panel','Panels'],['text','Text'],['text2','Secondary text'],['border','Borders'],['accent','Accent'],['ctlOn','Control ON button'],['good','Good · on target, done'],['warn','Warning · needs a look'],['danger','Danger · delete, falling']],
-  big:[['tTime','Roast time'],['tBT','Bean temp'],['tRoR','Rate of rise'],['tSpB','Burner setpoint'],['tSpA','Air setpoint'],['tSpD','Drum setpoint']],
+  big:[['tTime','Roast time'],['tBT','Bean temp'],['tRoR','Rate of rise'],['tVac','Vacuum (iPad)'],['tSpB','Burner setpoint'],['tSpA','Air setpoint'],['tSpD','Drum setpoint']],
   chart:[['chartBg','Chart background'],['grid','Grid lines'],['axis','Axis numbers'],['phase','Phase shading'],['phDry','Phase bar — Drying'],['phMai','Phase bar — Maillard'],['phDev','Phase bar — Development'],['bt','Bean temp'],['ror','Rate of rise'],['exhaust','Exhaust'],['bkg','Background profile'],['burner','Burner'],['air','Air'],['drum','Drum'],['pressure','Air pressure'],['rorLine','RoR line 1'],['rorZone','Below RoR line 1 shading'],['rorLine2','RoR line 2'],['rorZone2','Below RoR line 2 shading']],
   green:[['gStock','On-hand bar'],['gLow','Low stock (bar, number, badge, tile)'],['gAdd','Stock added (lot history)'],['gUsed','Green used bars (yearly chart)'],['gRoast','Roasted bars (yearly chart)'],['gOrigin','By origin bars']],
   pricing:[['pWhole','Wholesale tag'],['pRetail','Retail tag'],['pLow','Below target price'],['pCoffee','Cost bar — coffee'],['pOver','Cost bar — overhead'],['pLabor','Cost bar — labor'],['pBag','Cost bar — bag & label']]};
@@ -1593,11 +1595,11 @@ const f0=v=>ok(v)?String(Math.round(v)):'—';
 const isMbar=()=>cfg.pUnit==='mbar',pU=()=>isMbar()?'mbar':'Pa';            // pressure is stored in Pa
 const fP=v=>ok(v)?(isMbar()?(v/100).toFixed(2):String(Math.round(v))):'—';
 let COL={};
-function applyTheme(){const c=IPHONE?phThemeColors(cfg.theme.colors):cfg.theme.colors,r=document.documentElement.style;ipLegendApply();
-  const map={good:'--good',warn:'--warn',danger:'--danger',ctlOn:'--c-ctl',bg:'--bg',panel:'--panel',text:'--text',text2:'--text2',border:'--border',accent:'--accent',chartBg:'--chartBg',grid:'--grid',axis:'--axis',bt:'--c-bt',ror:'--c-ror',exhaust:'--c-exhaust',bkg:'--c-bkg',burner:'--c-burner',air:'--c-air',drum:'--c-drum',pressure:'--c-pressure',phase:'--c-phase',tTime:'--t-time',tBT:'--t-bt',tRoR:'--t-ror',tSpB:'--t-spb',tSpA:'--t-spa',tSpD:'--t-spd',gStock:'--g-stock',gLow:'--g-low',gAdd:'--g-add',pWhole:'--p-whole',pRetail:'--p-retail',pLow:'--p-low',pCoffee:'--p-coffee',pOver:'--p-over',pLabor:'--p-labor',pBag:'--p-bag'};
+function applyTheme(){const c=IPHONE?phThemeColors(cfg.theme.colors):cfg.theme.colors,r=document.documentElement.style;ipLegendApply();if(!c.tVac)c.tVac=c.tBT;   // themes saved before the Vacuum card
+  const map={good:'--good',warn:'--warn',danger:'--danger',ctlOn:'--c-ctl',bg:'--bg',panel:'--panel',text:'--text',text2:'--text2',border:'--border',accent:'--accent',chartBg:'--chartBg',grid:'--grid',axis:'--axis',bt:'--c-bt',ror:'--c-ror',exhaust:'--c-exhaust',bkg:'--c-bkg',burner:'--c-burner',air:'--c-air',drum:'--c-drum',pressure:'--c-pressure',phase:'--c-phase',tTime:'--t-time',tBT:'--t-bt',tRoR:'--t-ror',tVac:'--t-vac',tSpB:'--t-spb',tSpA:'--t-spa',tSpD:'--t-spd',gStock:'--g-stock',gLow:'--g-low',gAdd:'--g-add',pWhole:'--p-whole',pRetail:'--p-retail',pLow:'--p-low',pCoffee:'--p-coffee',pOver:'--p-over',pLabor:'--p-labor',pBag:'--p-bag'};
   for(const [k,v] of Object.entries(map))r.setProperty(v,c[k]);
   const lum=hexLum(c.panel);document.documentElement.style.colorScheme=lum<.35?'dark':'light';if((IPAD||IPHONE)&&window.ZR_NATIVE&&ZR_NATIVE.chrome)ZR_NATIVE.chrome(c.bg,hexLum(c.bg)<.35);
-  r.setProperty('--bigW',String(cfg.bigWeight||400));r.setProperty('--smallW',String(cfg.smallWeight||500));r.setProperty('--ts',String(TS()));r.setProperty('--bs',String((Number(cfg.bigScale)||100)/100));r.setProperty('--ss',String((Number(cfg.smallScale)||100)/100));r.setProperty('--font',fontStack(cfg.fontText,cfg.fontTextCustom));r.setProperty('--numFont',fontStack(cfg.fontNum,cfg.fontNumCustom));COL={...c};if($('#brand'))renderBrand();scheduleDraw()}
+  r.setProperty('--bigW',String(cfg.bigWeight||400));r.setProperty('--smallW',String(cfg.smallWeight||500));r.setProperty('--ts',String(TS()));r.setProperty('--bs',String((Number(cfg.bigScale)||100)/100));r.setProperty('--vs',String((Number(cfg.vacScale)||Number(cfg.bigScale)||100)/100));r.setProperty('--sps',String((Number(cfg.spScale)||Number(cfg.bigScale)||100)/100));r.setProperty('--ss',String((Number(cfg.smallScale)||100)/100));r.setProperty('--font',fontStack(cfg.fontText,cfg.fontTextCustom));r.setProperty('--numFont',fontStack(cfg.fontNum,cfg.fontNumCustom));COL={...c};if($('#brand'))renderBrand();scheduleDraw()}
 function hexToRgb(h){h=String(h).replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255]}
 function hexLum(h){const [r,g,b]=hexToRgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b}
 function contrast(a,b){const x=hexLum(a),y=hexLum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
@@ -3822,7 +3824,7 @@ function renderSettings(){const el=$('#scont');$$('#snav button').forEach(b=>b.c
       ${[['fontText','fontTextCustom','Text font'],['fontNum','fontNumCustom','Number font']].map(([k,ck,l])=>`<label class="field">${l}<select data-font="${k}">${FONTS.map(f=>`<option value="${f[0]}" ${cfg[k]===f[0]?'selected':''} style="font-family:${esc(f[2]||'inherit')}">${f[1]}</option>`).join('')}</select>${cfg[k]==='custom'?`<input data-fontc="${ck}" value="${esc(cfg[ck])}" placeholder="Font name as on your Mac">`:''}</label>`).join('')}
       ${[['bigWeight','Big number weight'],['smallWeight','Small number weight']].map(([k,l])=>`<label class="field">${l}<select data-wt="${k}">${[[300,'Light'],[400,'Regular'],[500,'Medium'],[600,'Semibold'],[700,'Bold']].map(([v,n])=>`<option value="${v}" ${Number(cfg[k])===v?'selected':''}>${n}</option>`).join('')}</select></label>`).join('')}
     </div>
-    <div class="sgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['textScale','Text size'],['bigScale','Big number size'],['smallScale','Small number size']].map(([k,l])=>`<label class="field">${l} · <b id="lbl_${k}" style="color:var(--text)">${cfg[k]}%</b><input type="range" min="80" max="140" step="5" data-scale="${k}" value="${cfg[k]}" style="padding:0;border:0"></label>`).join('')}</div>
+    <div class="sgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['textScale','Text size'],['bigScale','Big number size'],['smallScale','Small number size'],['vacScale','Vacuum number size (iPad)'],['spScale','Setpoint number size (iPad)']].map(([k,l])=>`<label class="field">${l} · <b id="lbl_${k}" style="color:var(--text)">${cfg[k]||cfg.bigScale}%</b><input type="range" min="80" max="140" step="5" data-scale="${k}" value="${cfg[k]||cfg.bigScale}" style="padding:0;border:0"></label>`).join('')}</div>
     <div class="note" style="display:flex;gap:28px;align-items:baseline;flex-wrap:wrap"><span style="font-size:calc(15px*var(--ts,1))">Roast #43 · Brazil Espresso</span><span style="font-family:var(--numFont);font-weight:var(--bigW);font-size:calc(48px*var(--bs,1));color:var(--text)">402.6</span><span style="font-family:var(--numFont);font-weight:var(--smallW);font-size:calc(22px*var(--ss,1));color:var(--text)">60 · 9:41</span><button class="sm" id="sizeReset" style="margin-left:auto">Reset sizes</button></div>
     <div class="muted" style="font-size:var(--fs-sm);margin-top:-6px">Big numbers: roast time, bean temp, rate of rise and setpoints. Small numbers: exhaust, air pressure, preset buttons, stats and tiles. For “Other font…”, type the name exactly as it shows in the Mac’s Font Book.</div>
     <div class="sech">General</div><div class="muted" style="font-size:var(--fs-sm);margin-top:-8px">Colors used on every screen.</div>
@@ -4003,7 +4005,7 @@ function wireSettings(){const el=$('#scont');
   const arr=$('#sAnReset');if(arr)arr.onclick=()=>{for(const k of Object.keys(DEF))if(k.startsWith('an')||k.startsWith('bb'))cfg[k]=DEF[k];saveCfg();renderSettings();toast('Analyze rules reset')};
   const ba=$('#sBtAlarm');if(ba)ba.onchange=()=>{const v=num(ba.value);if(v==null||v<50){toast('Enter a temperature like 460');ba.value=Math.round(toD(cfg.btAlarmC));return}cfg.btAlarmC=fromD(v);S.alarm={};saveCfg();checkBtAlarm();toast(`Bean temp alarm set to ${Math.round(v)}°${cfg.unit}`)};
   $$('[data-scale]',el).forEach(i=>{i.oninput=()=>{cfg[i.dataset.scale]=Number(i.value);$('#lbl_'+i.dataset.scale).textContent=i.value+'%';applyTheme()};i.onchange=()=>{saveCfg();scheduleDraw()}});
-  const szr=$('#sizeReset',el);if(szr)szr.onclick=()=>{cfg.textScale=cfg.bigScale=cfg.smallScale=100;saveCfg();applyTheme();renderSettings()};
+  const szr=$('#sizeReset',el);if(szr)szr.onclick=()=>{cfg.textScale=cfg.bigScale=cfg.smallScale=100;delete cfg.vacScale;delete cfg.spScale;saveCfg();applyTheme();renderSettings()};
   $$('[data-wt]',el).forEach(i=>i.onchange=()=>{cfg[i.dataset.wt]=Number(i.value);saveCfg();applyTheme()});
   $$('[data-font]',el).forEach(i=>i.onchange=()=>{cfg[i.dataset.font]=i.value;saveCfg();applyTheme();renderSettings();scheduleDraw()});
   $$('[data-fontc]',el).forEach(i=>i.onchange=()=>{cfg[i.dataset.fontc]=i.value.trim();saveCfg();applyTheme();scheduleDraw()});
