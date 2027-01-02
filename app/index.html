@@ -869,6 +869,35 @@ html.ipDet-profiles #pDetail[data-kind=p]>:last-child{grid-row:7;align-self:end}
 html.ipDet-roasts #rDetail .minic,html.ipDet-profiles #pDetail .minic{height:270px}
 /* the action buttons stay in view at the bottom while the detail scrolls */
 html.ipDet-roasts #rDetail>:last-child,html.ipDet-profiles #pDetail[data-kind=p]>:last-child{position:sticky;bottom:-18px;background:var(--panel);margin:0 -20px -18px;padding:12px 20px 16px;border-top:1px solid var(--line2);z-index:2}
+/* 13" Roast screen: every item on the right is its own card (Ty's sketch, Jan 2027) —
+   Roast time | Bean temp / Vacuum | Rate of rise / Burner / Air / Today. Compact iPads (ipc) keep the single panel. */
+.ipc #roVac{display:none!important}
+.ipad:not(.ipc) #rightCol{background:transparent;border:0;border-radius:0;gap:var(--sp-3);overflow:visible}
+.ipad:not(.ipc) #rightCol>.pt{display:none}
+.ipad:not(.ipc) .big3{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);flex:none}
+.ipad:not(.ipc) .big3 .ro,.ipad:not(.ipc) #sps .spx,.ipad:not(.ipc) #ipToday:not(:empty){background:var(--panel);border:1px solid var(--border)!important;border-radius:var(--r-lg)}
+.ipad:not(.ipc) .big3 .ro{grid-column:auto;padding:8px 12px 7px}
+.ipad:not(.ipc) .big3 #roBT{order:0;grid-column:auto}.ipad:not(.ipc) .big3 .ro:first-child{order:-1}.ipad:not(.ipc) #roVac{order:1}.ipad:not(.ipc) #roRor{order:2}
+.ipad:not(.ipc) #rightCol .big3 .ro#roBT .v,.ipad:not(.ipc) #rightCol .big3 .ro:not(#roBT) .v{font-size:calc(52px*var(--bs,1));white-space:nowrap}
+.ipad:not(.ipc) #rightCol .big3 .ro#roRor .v.long{font-size:calc(42px*var(--bs,1));line-height:1.3}  /* −277.4 right after Charge */
+.ipad:not(.ipc) .big3 .ro#roBT .d{display:none}
+.ipad:not(.ipc) #rightCol .ctloff{margin:0}
+.ipad:not(.ipc) #sps{padding:0;gap:var(--sp-3);flex:none;overflow:visible}
+.ipad:not(.ipc) #sps .spx{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;padding:8px 12px}
+.ipad:not(.ipc) #sps .spx .v{font-size:calc(42px*var(--bs,1))}
+.ipad:not(.ipc) #sps .spx .ab{width:48px;height:48px}
+.ipad:not(.ipc) #sps .pre{gap:6px;margin-top:6px}.ipad:not(.ipc) #sps .pre button{min-height:44px;padding:0}
+.ipad:not(.ipc) #sps .spx .l{margin:0;align-items:center}.ipad:not(.ipc) #sps .spx .l{justify-content:flex-start;gap:6px}
+.ipad:not(.ipc) #sps .spx .l{min-width:104px}
+.ipad:not(.ipc) #sps .pre:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))!important}  /* five presets stay on one row */
+.ipad:not(.ipc) #sps .spx .pre,.ipad:not(.ipc) #sps .spx .d{grid-column:1/-1}
+.ipad:not(.ipc) #sps .spx .d{padding-top:6px}
+.ipad:not(.ipc) #ipToday{margin:0;flex:1;min-height:0;overflow:hidden}
+.ipad:not(.ipc) #ipToday .ipTd{margin:0;border:0;border-radius:0}
+.ipad:not(.ipc) #ipToday .ipTdH{text-align:left}
+.ipad:not(.ipc) #btnFollow{margin-left:auto;margin-right:8px;text-transform:none;letter-spacing:0;flex:none}
+.ipad:not(.ipc) #btnFollow~#ipChips{margin-left:0}
+.ipad:not(.ipc) #chartTitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---------- compact iPad (10.5"/11"): html.ipad.ipc — never on the 13" or the iMac ---------- */
 .ipc header{height:60px}
 .ipc .brand small,.ipc .brand .bt{display:none}
@@ -1289,6 +1318,7 @@ html.iphone.kbOpen #phSheet .sh{bottom:var(--kb,0px);max-height:calc(100% - var(
     <div class="big3" id="bigBox">
       <div class="ro"><div class="l"><span id="timerLabel">Roast time</span><span id="recState"></span></div><div class="v" id="vTime">0:00</div></div>
       <div class="ro" id="roBT"><div class="l"><span id="btLabel">Bean temp</span><span class="u">°F</span></div><div class="v" id="vBT">—</div><div class="d" id="dBT"></div></div>
+      <div class="ro ipOnly" id="roVac"><div class="l"><span>Vacuum</span><span class="up">Pa</span></div><div class="v" id="vVac">—</div></div>
       <div class="ro" id="roRor"><div class="l"><span>Rate of rise</span><span class="ur">°F/min</span></div><div class="v" id="vRoR">—</div><div class="d" id="dRoR"></div></div>
     </div>
     <div class="pt" style="border-top:1px solid var(--line2);padding-top:10px"><span>Setpoints</span><button class="sm folbtn" id="btnFollow" title="Send the background profile's burner and air changes to the roaster at the same times after Charge">Follow background</button></div>
@@ -1461,6 +1491,8 @@ const IPHONE=document.documentElement.classList.contains('iphone');/* iPhone: lo
 let IPC=false;/* compact iPad layout: only on iPads shorter than the 13" (e.g. 10.5" = 834pt) */
 function ipcCheck(){if(!IPAD)return;const on=Math.min(innerHeight,screen.height||innerHeight)<930||/[?&]ipc=1/.test(location.search);if(on===IPC)return;IPC=on;document.documentElement.classList.toggle('ipc',on);if(typeof renderAll==='function'&&document.readyState!=='loading'){renderFkeys();renderIpToday();renderCtl();scheduleDraw()}}
 if(IPAD){ipcCheck();addEventListener('resize',ipcCheck)}
+/* 13": Follow background sits with the chart it follows; compact iPads keep it above the setpoints */
+if(IPAD)document.addEventListener('DOMContentLoaded',()=>{if(!IPC){const f=$('#btnFollow'),c=$('#ipChips');if(f&&c)c.before(f)}});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ok=v=>v!=null&&isFinite(v);
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:null};
@@ -1779,7 +1811,7 @@ function renderIpToday(){const el=$('#ipToday');if(!el)return;const {items,done,
   $('#ipTdAll').onclick=openBatchList;fitIpToday()}
 /* 13" Today card: show as many "Up next" rows as fit in the right column, then "+ N more" */
 function fitIpToday(){const el=$('#ipToday'),up=$('#ipToday .ipTdUp'),col=$('#rightCol');if(!up||!col||IPC)return;
-  const left=Number(up.dataset.left)||0,rows=$$('.ipTdU',up),more=$('.ipTdMore',up),over=()=>col.scrollHeight>col.clientHeight||el.getBoundingClientRect().bottom>col.getBoundingClientRect().bottom-4;
+  const left=Number(up.dataset.left)||0,rows=$$('.ipTdU',up),more=$('.ipTdMore',up),over=()=>up.getBoundingClientRect().bottom>el.getBoundingClientRect().bottom-2;
   rows.forEach(r=>r.hidden=false);const set=()=>{const shown=rows.filter(r=>!r.hidden).length,n=left-shown;more.textContent=n>0?`+ ${n} more`:'';more.hidden=n<=0};
   set();if(!col.clientHeight)return;
   for(let i=rows.length-1;i>=0&&over();i--){rows[i].hidden=true;set()}
@@ -2259,7 +2291,7 @@ function renderHeader(){
 const rorStart=ev=>ev.CHARGE==null?null:cfg.rorFrom==='tp'?(ev.TP??ev.CHARGE+45):ev.CHARGE;
 function curTime(){const r=S.roast;if(S.recording)return link.clock()-r.t0;return r.samples.length?r.samples.at(-1).t:null}
 function renderLive(){const v=S.latest,r=S.roast,last=S.recording?r.samples.at(-1):null;
-  $('#vBT').textContent=fT(v.bt);const rorHide=cfg.rorFrom==='tp'&&S.recording&&r.events.CHARGE!=null&&(r.events.TP==null||r.events.DROP!=null);$('#vRoR').textContent=rorHide?'—':fR(last?last.ror:S.liveRor);$('#vEx').textContent=fT(v.exhaust);$('#vPa').textContent=fP(v.pressure);if(IPAD){$('#ipLive').innerHTML=`<div>Exhaust<b>${fT(v.exhaust)}°</b></div><div>Air pressure<b>${fP(v.pressure)} <span style="font-size:13px;color:var(--text2)">${pU()}</span></b></div><div>Inlet<b>${fT(v.inlet)}°</b></div><div>Ambient<b>${fT(v.et)}°</b></div>`;const ev=r.events,now=last?last.t:null,dev=S.recording&&ev.FCs!=null&&ev.CHARGE!=null&&now!=null?(ev.DROP??now)-ev.FCs:null,tot=dev!=null?(ev.DROP??now)-ev.CHARGE:0;$('#ipChips').innerHTML=`<span>Exhaust <b>${fT(v.exhaust)}°</b></span><span>Air <b>${fP(v.pressure)} ${pU()}</b></span>`}
+  $('#vBT').textContent=fT(v.bt);const rorHide=cfg.rorFrom==='tp'&&S.recording&&r.events.CHARGE!=null&&(r.events.TP==null||r.events.DROP!=null);$('#vRoR').textContent=rorHide?'—':fR(last?last.ror:S.liveRor);$('#vEx').textContent=fT(v.exhaust);$('#vPa').textContent=fP(v.pressure);if(IPAD){$('#vVac').textContent=fP(v.pressure);$('#vRoR').classList.toggle('long',$('#vRoR').textContent.length>5);$('#ipLive').innerHTML=`<div>Exhaust<b>${fT(v.exhaust)}°</b></div><div>Air pressure<b>${fP(v.pressure)} <span style="font-size:13px;color:var(--text2)">${pU()}</span></b></div><div>Inlet<b>${fT(v.inlet)}°</b></div><div>Ambient<b>${fT(v.et)}°</b></div>`;const ev=r.events,now=last?last.t:null,dev=S.recording&&ev.FCs!=null&&ev.CHARGE!=null&&now!=null?(ev.DROP??now)-ev.FCs:null,tot=dev!=null?(ev.DROP??now)-ev.CHARGE:0;$('#ipChips').innerHTML=`<span>Exhaust <b>${fT(v.exhaust)}°</b></span>${IPC?`<span>Air <b>${fP(v.pressure)} ${pU()}</b></span>`:''}`}
   let dbt='',dror='';if(S.bg&&S.recording&&last&&r.events.CHARGE!=null){const rc=S.bg.events.CHARGE??0,x=last.t-r.events.CHARGE;
     const rb=interp(S.bg.samples,'bt',x+rc),rr=interp(S.bg.samples,'ror',x+rc);
     const f=(d,dig)=>ok(d)?`${IPAD?'Background at '+mmss(x)+' ·':'Δ BKG'} <b class="${Math.abs(d)<.05?'':d>0?'pos':'neg'}">${d>0?'+':''}${d.toFixed(dig)}</b>`:'';
