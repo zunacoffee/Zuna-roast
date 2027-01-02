@@ -2,6 +2,9 @@
 
 Newest first. One section per release (Mac version number) or iPad/iPhone-only TestFlight build. Technical notes are for whoever works on the code next; open questions and untested items live in the claude.ai project doc `claude/OPEN-ITEMS.md`.
 
+## iPad Roast screen: less space under the bottom buttons (Jan 2, 2027; TestFlight only, still 1.0.46)
+- 13" iPad: `#scr-roast` bottom padding is 2 px (was 12). iPadOS already keeps 20 pt below the page for the home bar; don't put buttons in it (swipe-up would compete with Charge and Drop). The chart gets the 10 px.
+
 ## iPad Roast screen: number settings and shorter bottom buttons (Jan 2, 2027; TestFlight only, still 1.0.46)
 - 13" iPad: bottom buttons are 60 px tall (were 76); the chart and Today card get the space.
 - Settings › Appearance: Vacuum color (`theme.colors.tVac`, falls back to the Bean temp color for older themes), Vacuum number size (`cfg.vacScale`) and Setpoint number size (`cfg.spScale`). Both sizes are optional and follow Big number size until set. Numbers stop growing before they overflow their cards (54 / 68 / 50 px).
