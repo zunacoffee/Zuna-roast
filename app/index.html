@@ -885,13 +885,17 @@ html.ipDet-roasts #rDetail>:last-child,html.ipDet-profiles #pDetail[data-kind=p]
 .ipad:not(.ipc) #sps{padding:0;gap:var(--sp-3);flex:none;overflow:visible}
 .ipad:not(.ipc) #sps .spx{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;padding:8px 12px}
 .ipad:not(.ipc) #sps .spx .v{font-size:calc(42px*var(--bs,1))}
-.ipad:not(.ipc) #sps .spx .ab{width:48px;height:48px}
+/* − and + are wide buttons either side of the number; "Background next" sits beside the name */
+.ipad:not(.ipc) #sps .spx .rowv{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:112px minmax(0,1fr) 112px;gap:8px;align-items:center;margin-top:6px}
+.ipad:not(.ipc) #sps .spx .ab{width:100%;height:60px;border-radius:var(--r-lg);font-size:calc(34px*var(--ts,1));background:color-mix(in srgb,var(--text) 6%,var(--panel))}
+.ipad:not(.ipc) #sps .spx .v{text-align:center}
+.ipad:not(.ipc) #sps .folx{display:none}.ipad:not(.ipc) #sps .spx .d button{min-height:0;height:30px;padding:0 12px;margin:-4px 0 -2px 6px}
 .ipad:not(.ipc) #sps .pre{gap:6px;margin-top:6px}.ipad:not(.ipc) #sps .pre button{min-height:44px;padding:0}
 .ipad:not(.ipc) #sps .spx .l{margin:0;align-items:center}.ipad:not(.ipc) #sps .spx .l{justify-content:flex-start;gap:6px}
-.ipad:not(.ipc) #sps .spx .l{min-width:104px}
+.ipad:not(.ipc) #sps .spx .l{grid-row:1;min-width:0;min-height:26px}
 .ipad:not(.ipc) #sps .pre:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))!important}  /* five presets stay on one row */
-.ipad:not(.ipc) #sps .spx .pre,.ipad:not(.ipc) #sps .spx .d{grid-column:1/-1}
-.ipad:not(.ipc) #sps .spx .d{padding-top:6px}
+.ipad:not(.ipc) #sps .spx .pre{grid-column:1/-1}
+.ipad:not(.ipc) #sps .spx .d{grid-column:2;grid-row:1;padding:0;margin:0;text-align:right;white-space:nowrap}
 .ipad:not(.ipc) #ipToday{margin:0;flex:1;min-height:0;overflow:hidden}
 .ipad:not(.ipc) #ipToday .ipTd{margin:0;border:0;border-radius:0}
 .ipad:not(.ipc) #ipToday .ipTdH{text-align:left}
@@ -2241,9 +2245,9 @@ function renderCtl(){const live=C.on&&link.connected();const fb=$('#btnFollow');
     el.classList.toggle('locked',!live);$$('button',el).forEach(b=>{b.disabled=false;if(b.dataset.p)b.classList.toggle('on',ok(cur)&&Math.round(cur)===Number(b.dataset.p))});
     let d='';if(t&&!t.pending&&performance.now()-t.at>=6000&&ok(cur)&&Math.abs(cur-t.v)>=1)d=`<span class="dangerTxt">Roaster still at ${Math.round(cur)}%</span>`;
     else{const nx=k!=='drum'?bgNext(k):null,fo=cfg.followBg&&S.bg&&FOL_KEYS.includes(k);
-      if(fo&&S.fol.paused[k]&&folActive())d=`<span class="folp">Following paused — you took over</span> <button class="sm" data-folres="${k}">Resume</button>`;
+      if(fo&&S.fol.paused[k]&&folActive())d=`<span class="folp">Following paused<span class="folx"> — you took over</span></span> <button class="sm" data-folres="${k}">Resume</button>`;
       else if(nx){const rc=S.bg.events.CHARGE??0,x=folActive()?folNow():bgTimeNow(),left=x!=null?nx.t-rc-x:null,soon=fo&&folActive()&&left!=null&&left<=FOL_WARN&&left>-1;
-        d=`<span class="${soon?'folsoon':''}">${fo?'Auto':'Background'} next <b>${Math.round(nx.to)}</b>${left!=null?` · in <b>${mmss(Math.max(0,Math.ceil(left)))}</b>`:` · at <b>${mmss(nx.t-rc)}</b>`}</span>`}}
+        if(fo||cfg.showBgNext!==false)d=`<span class="${soon?'folsoon':''}">${fo?'Auto':'Background'} next <b>${Math.round(nx.to)}</b>${left!=null?` · in <b>${mmss(Math.max(0,Math.ceil(left)))}</b>`:` · at <b>${mmss(nx.t-rc)}</b>`}</span>`}}
     $('.d',el).innerHTML=d});
   $$('[data-sw]').forEach(b=>{const v=S.sw[b.dataset.sw],lf=v===true?autoOffLeft(b.dataset.sw):null;b.classList.toggle('locked',!live);b.classList.toggle('on',v===true);$('b',b).textContent=v===true?(lf!=null&&lf>0?'ON · off in '+mmss(Math.ceil(lf)):'ON'):v===false?'OFF':'—';b.disabled=false})}
 
@@ -3765,6 +3769,7 @@ function renderSettings(){const el=$('#scont');$$('#snav button').forEach(b=>b.c
     ${['burner','fan'].map(k=>`<div class="h3">${k==='burner'?'Burner':'Air'} presets (%)</div><div class="chips">${(cfg.presets[k]||[]).map((v,i)=>`<span class="chip">${v}<button data-delp="${k}:${i}" title="Remove">✕</button></span>`).join('')}<input id="addp_${k}" placeholder="add %" inputmode="numeric"><button class="sm" data-addp="${k}">+ Add</button></div>`).join('')}
     <div class="h3">Drum</div><div class="muted" style="margin-top:-8px">▼ ▲ only — no presets</div>
     <div class="sgrid"><label class="field">▼ ▲ step size (%)<input data-cfg="ctlStep" value="${esc(cfg.ctlStep)}"></label><label class="field">Highest burner the app may send (%)<input data-cfg="burnerMax" value="${esc(cfg.burnerMax)}"></label></div>
+    <label class="chk"><input type="checkbox" data-cfgb="showBgNext" ${cfg.showBgNext!==false?'checked':''}> Show “Background next” on the Burner and Air cards (with Follow background on, “Auto next” always shows)</label>
     <label class="chk"><input type="checkbox" data-cfgb="showNextBar" ${cfg.showNextBar?'checked':''}> Show the “Next (bkg)” bar under the chart (next burner/air change from the background, with Send)</label>
     <label class="chk"><input type="checkbox" data-cfgb="confirmMachine" ${cfg.confirmMachine?'checked':''}> Ask before switching Drives, Burner or Standby on/off</label>
     <label class="chk"><input type="checkbox" data-cfgb="sendEvents" ${cfg.sendEvents?'checked':''}> Send my event buttons to the roaster — Charge starts the roast on the P12, Drop stops it, and dry end / first crack are marked there too</label>
@@ -3917,7 +3922,7 @@ function loadLogo(f,key='bizLogo'){if(f.size>8e6){toast('That image is too large
 function crow(k,l){const v=cfg.theme.colors[k];return `<div class="crow"><span>${l}</span><input type="color" data-col="${k}" value="${v}"><input type="text" data-hex="${k}" value="${v.toUpperCase()}" maxlength="7"></div>`}
 function wireSettings(){const el=$('#scont');
   $$('[data-cfg]',el).forEach(i=>i.onchange=()=>{const k=i.dataset.cfg,n=num(i.value);cfg[k]=typeof DEF[k]==='number'?(n??DEF[k]):i.value.trim();saveCfg();if(['ctlStep','burnerMax'].includes(k)){buildCtl();renderCtl()}scheduleDraw()});
-  $$('[data-cfgb]',el).forEach(i=>i.onchange=()=>{cfg[i.dataset.cfgb]=i.checked;saveCfg();if(i.dataset.cfgb==='showNextBar')renderNext();if(i.dataset.cfgb==='bizHeader')renderBrand();if(i.dataset.cfgb==='nextHighlight')renderFkeys()});
+  $$('[data-cfgb]',el).forEach(i=>i.onchange=()=>{cfg[i.dataset.cfgb]=i.checked;saveCfg();if(i.dataset.cfgb==='showNextBar')renderNext();if(i.dataset.cfgb==='showBgNext')renderCtl();if(i.dataset.cfgb==='bizHeader')renderBrand();if(i.dataset.cfgb==='nextHighlight')renderFkeys()});
   $$('[data-node]',el).forEach(i=>i.onchange=()=>{cfg.nodes[i.dataset.node]=i.value.trim();saveCfg()});
   $$('[data-ch]',el).forEach(i=>i.onchange=()=>{const c=cfg.channels[i.dataset.ch],f=i.dataset.f;c[f]=f==='scale'?(num(i.value)??1):i.value.trim();saveCfg()});
   const icb=$('#ipConnBtn',el);if(icb)icb.onclick=()=>{if(!link.manual)link.disconnect();else link.connect(false);setTimeout(renderSettings,300)};

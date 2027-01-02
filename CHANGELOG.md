@@ -2,6 +2,10 @@
 
 Newest first. One section per release (Mac version number) or iPad/iPhone-only TestFlight build. Technical notes are for whoever works on the code next; open questions and untested items live in the claude.ai project doc `claude/OPEN-ITEMS.md`.
 
+## iPad Roast screen: bigger − / + and a "Background next" switch (Jan 2, 2027; TestFlight only, still 1.0.46)
+- 13" iPad: − and + on Burner and Air are 112×60 px bars either side of the number (were 48 px circles). "Background next" moved beside the name. Resume (follow paused) keeps clear of the + button.
+- New optional setting `cfg.showBgNext` (default on), Settings › Control & presets: hides "Background next" on the Burner and Air cards. "Auto next" still shows while Follow background is on, because the app is about to change the roaster itself. On `ipad` only so far; `main` keeps the saved value but doesn't use it yet.
+
 ## iPad Roast screen: separate cards (Jan 1, 2027; TestFlight only, still 1.0.46)
 - 13" iPad, from Ty's sketch: Roast time | Bean temp, Vacuum | Rate of rise, Burner, Air and Today are each their own card. The chart keeps its size (right column still 364 px); card numbers are 52 px (Bean temp was 74), burner/air 42 px.
 - Vacuum is a new tile (`#roVac`, iPad 13" only); the Air chip left the chart header. Follow background moved to the chart header. The "Background at … +24.9" line under Bean temp is hidden. Five presets stay on one row. `fitIpToday` now measures against the Today card, which fills the space left.
